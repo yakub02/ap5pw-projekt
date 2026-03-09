@@ -1,0 +1,30 @@
+﻿@model AP5PW_Helpdesk.ViewModels.WarehouseVM
+@{
+    ViewData["Title"] = "Edit warehouse";
+}
+<div class="card shadow-sm">
+    <div class="card-header"><h5 class="mb-0">@ViewData["Title"]</h5></div>
+    <div class="card-body">
+        <form asp-action="Edit" method="post" class="row g-3">
+            <input type="hidden" asp-for="Id" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="col-md-6">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Company</label>
+                <select asp-for="CompanyId" class="form-select" asp-items="ViewBag.CompanyList"></select>
+                <span asp-validation-for="CompanyId" class="text-danger"></span>
+            </div>
+
+            <div class="col-12 text-end mt-3">
+                <button type="submit" class="btn btn-gradient-blue">Save</button>
+                <a asp-action="Index" class="btn btn-gradient-gray ms-2">Back</a>
+            </div>
+        </form>
+    </div>
+</div>
